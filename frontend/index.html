@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup Teams Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#16211d;--mute:#6b7872;--line:#e2e7e3;--accent:#0f7a6b;--accent-soft:#e3f3ef;--warn:#9a6700;--warn-bg:#fff7e0;--err:#b3261e;--err-bg:#fdeceb;--sans:"Figtree",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#161e1a;--ink:#e7eeea;--mute:#8d9b94;--line:#26332d;--accent:#3fc4ae;--accent-soft:#17302b;--warn:#f0c060;--warn-bg:#2b2412;--err:#ff8a80;--err-bg:#331a18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hidden{display:none!important}
+.top{display:flex;align-items:center;gap:10px;padding:14px clamp(16px,4vw,40px)}.logo{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}.brand{font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:0 18px 80px}
+.hero{max-width:720px;margin:0 auto;padding:7vh 0 18px;text-align:center;transition:padding .3s}.hero.compact{padding:6px 0 14px}.hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,36px);font-weight:600;letter-spacing:-.02em}.hero.compact h1,.hero.compact .sub{display:none}.sub{margin:0 0 22px;color:var(--mute)}
+.ask{display:flex;align-items:flex-end;gap:8px;padding:10px 10px 10px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 14px #0000000a;text-align:left}.ask:focus-within{border-color:var(--accent)}
+.ask textarea{flex:1;min-height:28px;max-height:160px;padding:6px 0;border:0;background:none;resize:none;outline:0;font-size:16px}
+.go{flex:none;width:38px;height:38px;border:0;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}.go:disabled{opacity:.45;cursor:progress}.go svg{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.chip{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute);font-size:13px}.chip:hover{color:var(--accent);border-color:var(--accent)}
+.hero.compact .chips{display:none}
+.q{margin:22px 0 14px;font-size:22px;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.steps-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 18px}.status{display:flex;align-items:center;gap:10px;font-weight:600}.meta{order:3;flex-basis:100%;color:var(--mute);font-size:13px}
+.link{margin-left:auto;border:0;background:none;color:var(--accent);font-size:13px;font-weight:500;padding:4px 2px}
+.spin{width:16px;height:16px;border:2px solid var(--accent-soft);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+ol.steps{list-style:none;margin:0;padding:2px 18px 14px}.step{position:relative;padding-left:30px}.step:not(:last-child):before{content:"";position:absolute;left:9px;top:24px;bottom:-4px;width:2px;background:var(--line)}
+.dot{position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:11px}.step.active .dot{background:var(--card);border:2px solid var(--accent)}.step.active .dot:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pl 1.2s ease-in-out infinite}.step.failed .dot{background:var(--err)}@keyframes pl{50%{transform:scale(.5);opacity:.5}}
+.sh{display:flex;align-items:center;gap:10px;width:100%;padding:7px 0;border:0;background:none;text-align:left}.sh b{font-weight:500}.sh small{display:block;color:var(--mute);font-size:12.5px}.tm{margin-left:auto;color:var(--mute);font-size:12px}.chev{color:var(--mute);transition:transform .15s}.step.open .chev{transform:rotate(90deg)}
+.sb{display:none;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13px;color:var(--mute)}.step.open .sb,.step.active .sb{display:block}.sb p{margin:0 0 4px}.sb p:last-child{margin:0}.sb strong{color:var(--ink);font-weight:500}
+.notice{margin:0 18px 14px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px}
+.err{padding:16px 18px;border-color:var(--err);background:var(--err-bg)}.err h3{margin:0 0 4px;color:var(--err);font-size:16px}.err p{margin:0 0 10px}.err details{margin:0 0 12px;font-size:12.5px;color:var(--mute)}.err pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,monospace}.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px;font-weight:500;text-decoration:none;color:var(--ink)}.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{color:#fff;opacity:.9}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}.toc{display:flex;gap:6px;overflow:auto;flex:1;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc button{flex:none;padding:4px 10px;border:0;border-radius:99px;background:var(--bg);color:var(--mute);font-size:12.5px}.toc button:hover{background:var(--accent-soft);color:var(--accent)}
+.report{padding:8px clamp(18px,5vw,40px) 36px;font:16.5px/1.75 var(--serif)}.report h1{margin:22px 0 2px;font:600 28px/1.25 var(--sans);letter-spacing:-.02em}.report h1+p{margin:0 0 6px;color:var(--mute);font:italic 13px var(--sans)}.report h2{scroll-margin-top:12px;margin:30px 0 8px;font:600 19px/1.3 var(--sans)}.report h3{margin:20px 0 2px;font:600 15px var(--sans);color:var(--accent)}.report p{margin:9px 0}.report li{margin:6px 0}.report a{color:var(--accent);overflow-wrap:anywhere}.report code{padding:1px 5px;border-radius:5px;background:var(--bg);font-size:.85em}.report table{border-collapse:collapse;width:100%;font:13px var(--sans)}.report td,.report th{padding:7px;border:1px solid var(--line);text-align:left}
+.cite{display:inline-block;min-width:18px;margin:0 1px;padding:0 5px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:600 11px/17px var(--sans);text-align:center;vertical-align:1px;cursor:pointer}.cite:hover{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.side{position:sticky;top:16px}.wait{padding:36px 24px;text-align:center;color:var(--mute)}.wait b{display:block;margin-bottom:4px;color:var(--ink);font-size:16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">S</div><span class="brand">Startup Teams Nepal</span></header>
+<main>
+  <section class="hero" id="hero">
+    <h1>What do you want to research?</h1>
+    <p class="sub">Searches the web, reads sources, and writes a cited report.</p>
+    <form class="ask" id="form">
+      <textarea id="topic" rows="1" maxlength="300" placeholder="Ask about any topic…" aria-label="Research topic"></textarea>
+      <button class="go" id="go" type="submit" aria-label="Start research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </form>
+    <div class="chips" id="chips"><button class="chip" type="button">EV battery technologies</button><button class="chip" type="button">AI in drug discovery</button><button class="chip" type="button">Remote work and cities</button></div>
+  </section>
+
+  <section id="thread" class="hidden" aria-live="polite">
+    <h2 class="q" id="q"></h2>
+    <div class="grid">
+    <div class="content">
+    <div class="card wait" id="waiting"><b>Your report will appear here</b>Follow the live updates on the right.</div>
+    <div class="card err hidden" id="error" role="alert"></div>
+    <article class="card hidden" id="answer">
+      <div class="bar"><nav class="toc" id="toc" aria-label="Sections"></nav><button class="btn" id="copy" type="button">Copy</button><a class="btn" id="md" download>Markdown</a><a class="btn pri" id="pdf" download>PDF</a></div>
+      <div class="report" id="report"></div>
+    </article>
+    </div>
+    <aside class="side" aria-label="Live updates">
+    <div class="card" id="steps-card">
+      <div class="steps-head">
+        <div class="status"><span id="status-icon"></span><span id="status-text">Starting…</span></div>
+        <span class="meta" id="meta"></span>
+        <button class="link" id="expand" type="button">Show details</button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div id="notices"></div>
+    </div>
+    </aside>
+    </div>
+  </section>
+</main>
+
+<script>
+const API = location.port === "3000" ? "/api" : "http://localhost:8000";
+const MAX_MS = 6 * 60 * 1000;
+const STAGES = {planner:["Planning","Break the topic into searches"],researcher:["Searching the web","Collect source material"],dedupe:["Removing duplicates","Keep unique sources only"],summarizer:["Reading sources","Prepare cited notes"],writer:["Writing the report","Draft sections with citations"],reviewer:["Reviewing quality","Check completeness and citations"],export:["Exporting","Save Markdown and PDF"]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+/* ---------- API with timeouts and typed errors ---------- */
+class ApiError extends Error { constructor(msg, kind, status) { super(msg); this.kind = kind; this.status = status; } }
+async function api(path, opts = {}, timeout = 15000) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeout);
+  let res;
+  try { res = await fetch(API + path, { ...opts, signal: ctl.signal }); }
+  catch (e) { throw new ApiError(e.name === "AbortError" ? "The server took too long to respond." : "Can't reach the research server.", "network"); }
+  finally { clearTimeout(timer); }
+  if (!res.ok) {
+    let body = {}; try { body = await res.clone().json(); } catch {}
+    const d = body.detail, msg = Array.isArray(d) ? d.map(x => x.msg).join("; ") : typeof d === "string" ? d : `Request failed (${res.status}).`;
+    throw new ApiError(msg, res.status === 404 ? "notfound" : res.status === 422 ? "invalid" : "server", res.status);
+  }
+  return res;
+}
+
+/* ---------- Friendly error explanations ---------- */
+function explain(raw, stage, kind) {
+  const m = String(raw || "").toLowerCase(), where = stage && STAGES[stage] ? ` during “${STAGES[stage][0]}”` : "";
+  const rules = [
+    [/tokens per day|daily token|quota/, "Model quota reached", "The AI provider's daily limit is used up. Wait for it to reset or switch FAST_MODEL / STRONG_MODEL in .env."],
+    [/rate.?limit|429|too many requests/, "Rate limit hit", "Too many requests in a short time. Wait a minute and try again."],
+    [/json|failed_generation/, "The model returned an invalid answer", "Try again. If it keeps happening, raise max_tokens or lower reasoning effort in tools/llm.py."],
+    [/tavily|no search results/, "Web search failed", "Check TAVILY_API_KEY in .env and that the topic is searchable."],
+    [/llm_api_key|api key|unauthorized|401|403/, "API key problem", "Check LLM_API_KEY in .env, then restart the backend."],
+  ];
+  for (const [re, title, hint] of rules) if (re.test(m)) return { title: title + where, hint, detail: raw, kind };
+  if (kind === "network") return { title: "Can't reach the server", hint: "Make sure the backend is running (docker compose up, or uvicorn on port 8000), then retry.", detail: raw, kind };
+  if (kind === "notfound") return { title: "This research job was lost", hint: "The backend probably restarted. Start the research again.", detail: raw, kind };
+  if (kind === "invalid") return { title: "That topic was rejected", hint: "Use 3 to 300 characters.", detail: raw, kind };
+  return { title: "Research stopped" + where, hint: "Retry once. If it fails again, open the backend logs and look for the traceback.", detail: raw, kind };
+}
+
+/* ---------- State ---------- */
+let run = 0, S = null, clock = null;
+const newState = (topic) => ({ topic, id: null, t0: Date.now(), job: { status: "running", stages: Object.keys(STAGES), history: [], sources: 0, revisions: 0 }, stamps: [], open: new Set(), all: false, ended: null, failed: false });
+
+/* ---------- Rendering ---------- */
+function stepModel(job) {
+  const stages = job.stages || Object.keys(STAGES), hist = job.history || [], seen = {};
+  const items = hist.map((stage, i) => { seen[stage] = (seen[stage] || 0) + 1; return { stage, i, round: seen[stage], state: "done" }; });
+  if (job.status === "running" || job.status === "queued") {
+    const last = hist[hist.length - 1], next = last ? stages[stages.indexOf(last) + 1] || last : stages[0];
+    seen[next] = (seen[next] || 0) + 1;
+    items.push({ stage: next, i: hist.length, round: seen[next], state: "active" });
+  } else if (job.status === "failed" && job.stage) items.push({ stage: job.stage, i: hist.length, round: 1, state: "failed" });
+  return items;
+}
+function facts(it, job) {
+  const out = [`<p>${esc(STAGES[it.stage]?.[1] || "")}</p>`];
+  if (it.stage === "dedupe" && it.state === "done") out.push(`<p><strong>${job.sources || 0}</strong> unique sources kept</p>`);
+  if (it.stage === "reviewer" && it.state === "done") out.push(`<p>Review round <strong>${it.round}</strong>${it.round > 1 ? " (after extra searches)" : ""}</p>`);
+  if (it.stage === "researcher" && it.round > 1) out.push(`<p>Extra searches requested by the reviewer</p>`);
+  if (it.state === "done" && S.stamps[it.i] != null) out.push(`<p>Finished at <strong>${fmt(S.stamps[it.i])}</strong></p>`);
+  if (it.state === "failed") out.push(`<p><strong>Failed:</strong> ${esc(job.error || "unknown error")}</p>`);
+  return out.join("");
+}
+function render() {
+  const job = S.job, running = job.status === "running" || job.status === "queued";
+  $("steps").innerHTML = stepModel(job).map(it => {
+    const open = S.all || S.open.has(it.i), label = STAGES[it.stage]?.[0] || it.stage, round = it.round > 1 ? ` · round ${it.round}` : "";
+    const mark = it.state === "done" ? "✓" : it.state === "failed" ? "!" : "";
+    const time = it.state === "done" && S.stamps[it.i] != null ? fmt(S.stamps[it.i]) : "";
+    return `<li class="step ${it.state}${open ? " open" : ""}"><span class="dot">${mark}</span><button class="sh" data-i="${it.i}" aria-expanded="${open || it.state === "active"}"><span><b>${esc(label)}${round}</b></span><span class="tm">${time}</span><span class="chev">›</span></button><div class="sb">${facts(it, job)}</div></li>`;
+  }).join("");
+  $("notices").innerHTML = (job.warnings || []).map(w => `<div class="notice">${esc(w)}</div>`).join("");
+  $("waiting").classList.toggle("hidden", !running);
+  $("status-icon").innerHTML = running ? '<span class="spin"></span>' : S.failed ? "⚠️" : "✅";
+  $("status-text").textContent = running ? (STAGES[stepModel(job).at(-1)?.stage]?.[0] || "Working") + "…" : S.failed ? "Stopped" : `Completed in ${fmt(S.ended)}`;
+  tick();
+}
+function tick() {
+  const job = S.job, t = fmt((S.ended ?? Date.now() - S.t0));
+  $("meta").textContent = `${job.sources || 0} sources · ${job.revisions || 0} review${job.revisions === 1 ? "" : "s"} · ${t}`;
+}
+function showError(info, retryLabel, retry) {
+  $("error").classList.remove("hidden");
+  $("error").innerHTML = `<h3>${esc(info.title)}</h3><p>${esc(info.hint)}</p>${info.detail ? `<details><summary>Technical details</summary><pre>${esc(info.detail)}</pre></details>` : ""}<div class="row"><button class="btn pri" id="retry" type="button">${esc(retryLabel)}</button><button class="btn" id="copyerr" type="button">Copy details</button></div>`;
+  $("retry").onclick = retry;
+  $("copyerr").onclick = () => navigator.clipboard?.writeText(`${info.title}\n${info.detail || ""}`).then(() => ($("copyerr").textContent = "Copied"));
+}
+function stop(failed) { clearInterval(clock); S.ended = Date.now() - S.t0; S.failed = failed; $("go").disabled = false; render(); }
+
+/* ---------- Report ---------- */
+function decorate(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest("a,code,pre,h1,h2,h3") ? NodeFilter.FILTER_REJECT : /\[\d+\]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/(\[\d+\])/).forEach(part => {
+      const m = part.match(/^\[(\d+)\]$/);
+      if (m) { const s = document.createElement("span"); s.className = "cite"; s.textContent = m[1]; s.title = `Source ${m[1]}`; frag.append(s); }
+      else if (part) frag.append(part);
+    });
+    n.replaceWith(frag);
+  }
+}
+async function loadReport(token) {
+  try {
+    const md = await (await api(`/reports/${S.id}?format=md`, {}, 30000)).text();
+    if (token !== run) return;
+    S.md = md;
+    $("report").innerHTML = DOMPurify.sanitize(marked.parse(md));
+    decorate($("report"));
+    const heads = [...$("report").querySelectorAll("h2")];
+    $("toc").innerHTML = heads.map((h, i) => { h.id = `sec-${i}`; return `<button type="button" data-t="sec-${i}">${esc(h.textContent)}</button>`; }).join("");
+    $("md").href = `${API}/reports/${S.id}?format=md`; $("pdf").href = `${API}/reports/${S.id}?format=pdf`;
+    $("answer").classList.remove("hidden"); $("error").classList.add("hidden");
+    $("answer").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { showError(explain(e.message, null, e.kind), "Reload report", () => loadReport(token)); }
+}
+
+/* ---------- Polling with retries ---------- */
+async function poll(token, fails = 0) {
+  if (token !== run) return;
+  if (Date.now() - S.t0 > MAX_MS) { stop(true); return showError({ title: "Taking longer than expected", hint: "The job may be stuck. Check the backend logs, then retry.", detail: "" }, "Try again", start); }
+  try {
+    const job = await (await api(`/research/${S.id}`)).json();
+    if (token !== run) return;
+    S.job = job; while (S.stamps.length < (job.history || []).length) S.stamps.push(Date.now() - S.t0);
+    if (job.status === "done") { stop(false); return loadReport(token); }
+    if (job.status === "failed") { stop(true); return showError(explain(job.error, job.stage), "Try again", start); }
+    render(); setTimeout(() => poll(token), 1500);
+  } catch (e) {
+    if (token !== run) return;
+    if ((e.kind === "network" || e.kind === "server") && fails < 5) { $("status-text").textContent = `Reconnecting (${fails + 1}/5)…`; return setTimeout(() => poll(token, fails + 1), 1500 * (fails + 1)); }
+    stop(true); showError(explain(e.message, null, e.kind), "Try again", start);
+  }
+}
+
+/* ---------- Start ---------- */
+async function start() {
+  const topic = $("topic").value.trim();
+  if (topic.length < 3) { $("topic").focus(); return; }
+  const token = ++run; clearInterval(clock);
+  S = newState(topic);
+  $("topic").value = topic; $("go").disabled = true;
+  $("hero").classList.add("compact"); $("thread").classList.remove("hidden");
+  $("q").textContent = topic; $("answer").classList.add("hidden"); $("error").classList.add("hidden");
+  $("md").removeAttribute("href"); $("pdf").removeAttribute("href");
+  render(); clock = setInterval(tick, 1000);
+  try {
+    const res = await api("/research", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic }) });
+    if (token !== run) return;
+    S.id = (await res.json()).job_id; poll(token);
+  } catch (e) { if (token === run) { stop(true); showError(explain(e.message, null, e.kind), "Try again", () => start()); } }
+}
+
+/* ---------- Events ---------- */
+$("form").addEventListener("submit", e => { e.preventDefault(); start(); });
+$("topic").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("go").disabled) start(); } });
+$("topic").addEventListener("input", e => { e.target.style.height = "auto"; e.target.style.height = Math.min(e.target.scrollHeight, 160) + "px"; });
+$("chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { $("topic").value = c.textContent; $("topic").focus(); } });
+$("steps").addEventListener("click", e => { const b = e.target.closest(".sh"); if (!b) return; const i = +b.dataset.i; S.open.has(i) ? S.open.delete(i) : S.open.add(i); render(); });
+$("expand").addEventListener("click", () => { S.all = !S.all; $("expand").textContent = S.all ? "Hide details" : "Show details"; render(); });
+$("toc").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) document.getElementById(b.dataset.t)?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("report").addEventListener("click", e => { if (e.target.classList.contains("cite")) { const refs = [...$("report").querySelectorAll("h2")].find(h => /reference|source/i.test(h.textContent)); refs?.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+$("copy").addEventListener("click", () => navigator.clipboard?.writeText(S?.md || "").then(() => { $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy"), 1500); }));
+</script>
+</body>
+</html>
